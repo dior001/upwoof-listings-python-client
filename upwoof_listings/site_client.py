@@ -39,7 +39,9 @@ class SiteClient:
         return resources.SiteOfferings.parse(self._request('get', 'site/offerings'))
 
     def get_site_reviews(self, *, page: Optional[int] = None) -> resources.SiteReviewPage:
-        """A page of published reviews (`reviews`, `page`, `total_pages`)."""
+        """A page of published reviews (`reviews`, `page`, `total_pages`). Each review gives `reviewer_name`
+        ("Ana H.", or "Former guest" once the account is deleted), `stay_kind` (`boarding` or `daycare`) and
+        `stay_month` ("YYYY-MM")."""
         return resources.SiteReviewPage.parse(self._request('get', 'site/reviews', query={'page': page}))
 
     def get_site_availability(self, *, params: Dict[str, Any]) -> resources.SiteAvailability:

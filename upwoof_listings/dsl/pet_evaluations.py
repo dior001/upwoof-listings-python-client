@@ -20,9 +20,11 @@ class PetEvaluationsDSL:
         """Record an evaluation result for one of a reservation's pets. `params`: pet_id and result
         (pending, passed, partial, failed) required; evaluation_type (temperament, meet_and_greet; defaults to
         the stay's evaluation-visit type, else temperament), evaluated_on (defaults to today in the listing's
-        time zone), expires_on (on/after evaluated_on, else 422) and notes optional. A pending evaluation the
-        pet already has on that stay is filled in and returned (same id). Raises ResourceNotFoundError for a
-        reservation not at the caller's listings or a pet not on it."""
+        time zone), expires_on (on/after evaluated_on, else 422; left out on a decided result, the listing's
+        default evaluation validity, in months from evaluated_on, when it sets one), never_expires (True records
+        a decided result that never expires, ignoring expires_on and that default) and notes optional. A pending
+        evaluation the pet already has on that stay is filled in and returned (same id). Raises
+        ResourceNotFoundError for a reservation not at the caller's listings or a pet not on it."""
         if not reservation_id:
             raise ValueError("ID cannot be blank")
         path = f"reservations/{reservation_id}/pet_evaluations"

@@ -18,6 +18,7 @@ from .report_card import ReportCard
 from .pet_evaluation import PetEvaluation
 from .store_credit_account import StoreCreditAccount
 from .store_credit_transaction import StoreCreditTransaction
+from .customer_balance import CustomerBalance
 from .pricing_rule import PricingRule
 from .membership_plan import MembershipPlan
 from .custom_field_definition import CustomFieldDefinition

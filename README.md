@@ -107,7 +107,16 @@ Besides the CRUD methods for each core resource (`get_<resources>`, `get_<resour
 * Accommodations: `create_accommodation` and `delete_accommodation` are owner/manager only (a staff member's
   token raises `ClientError`, HTTP 403).
 * Store credit: `get_customer_store_credit`, `get_customer_store_credit_transactions`,
-  `adjust_customer_store_credit` (owner/manager with two-factor authentication on).
+  `adjust_customer_store_credit` (owner/manager with two-factor authentication on). Credit added is
+  `complimentary` (goodwill, a discount when spent) unless you send `complimentary: False` for credit the customer
+  paid for; each transaction says `complimentary` (0.24.0).
+* Customer balances (0.24.0): `get_customer_balance(customer_id=, listing_id=)` (any team member) gives what a
+  customer owes the listing on unpaid invoices, aged by due date (`balance_cents`, `current_cents`,
+  `days_1_30_cents`, `days_31_60_cents`, `days_61_90_cents`, `days_over_90_cents`, `overdue_cents`,
+  `open_invoice_count`, `oldest_due_on`, `currency`) and their payment terms there (`payment_terms_days`: 0 for due
+  on receipt, 7, 14 or 30; `payment_terms_source`: `customer` or `listing`).
+  `update_customer_payment_terms(customer_id=, listing_id=, days=None)` (owner/manager) sets the customer's own
+  terms for invoices raised from then on, or, with no `days`, puts them back on the listing's.
 * Pricing rules (owner/manager): `get_listing_pricing_rules`, `get_listing_pricing_rule`,
   `create_listing_pricing_rule`, `patch_listing_pricing_rule`, `delete_listing_pricing_rule`.
 * Membership plans (read only): `get_listing_membership_plans`, `get_listing_membership_plan`. A plan's
@@ -166,8 +175,9 @@ Besides the CRUD methods for each core resource (`get_<resources>`, `get_<resour
   invoice taken in `cash` or by `check`; `amount_cents` defaults to everything still owed) and
   `refund_invoice_payment` (refunds one part while the invoice is still open; what is refunded is owed again).
   Recording and refunding need owner/manager with two-factor authentication on. A part's `tender` is
-  `card_online`, `card_reader`, `cash`, `check`, `store_credit` or `gift_card` (refunding a gift card part puts the
-  value back on the card); `refundable_cents`, `refunded_cents` and `net_amount_cents` say what is left. See "Refunding an invoice that was paid in parts" above.
+  `card_online`, `card_reader`, `cash`, `check`, `store_credit`, `gift_card` (refunding a gift card part puts the
+  value back on the card), `membership_credit` or `deposit` (the stay's paid deposit paying its main invoice;
+  `deposit_invoice_id` names the deposit invoice, and it is never refundable here) (0.24.0); `refundable_cents`, `refunded_cents` and `net_amount_cents` say what is left. See "Refunding an invoice that was paid in parts" above.
 * Attendance confirmations ("still coming?" requests, read only): `get_reservation_attendance_confirmations`,
   `get_listing_attendance_confirmations` (filter by `date` and `status`: `pending`, `confirmed`, `declined`).
   `visit_on` is the daycare day asked about (None for the whole stay); `visit_date` is that day or the stay's
@@ -211,6 +221,25 @@ Besides the CRUD methods for each core resource (`get_<resources>`, `get_<resour
   raises `ValidationError` (`custom_domain_refused`).
 * **Removed in 0.21.0:** the Heroku listing CMS app methods (`get_uw_listing_cms_apps` and the rest) and the
   `UwListingCmsApp` resource. The listing website replaces them.
+* **Changed in 0.24.0:**
+  * `create_reservation` takes `pet_ids` (several pets on one stay) in place of `pet_id` (send exactly one of
+    them, else `ValueError`), and optional `drop_off_window_id`/`pick_up_window_id` (windows the listing offers
+    on the check-in/check-out day). The dates are calendar days; times come from the windows. New refusal codes:
+    `window_not_offered`, `too_many_pets`.
+  * `update_reservation`/`patch_reservation` take `pet_ids` to change a stay's pets (with `override` and
+    `acknowledged`); a refusal is a `ValidationError` with `body['error']` `pets_not_changed`, `body['errors']` and
+    `body['issues']` (`key`, `message`, `overridable`).
+  * `update_listing`/`patch_listing` take `stay_billing_basis` (`per_night` or `per_calendar_day`), which listings
+    return; it and `currency` need an owner/manager, and a listing that has transacted refuses a new `currency`.
+  * Orders carry `store_credit_holds` and `membership_credit_holds` (store credit and membership credits held to
+    pay the main invoice, like `gift_card_holds`); using them no longer lowers `price_cents`. Line item types may
+    be `StayWindowChargeOrderLineItem`, `EstimatePriceLockOrderLineItem` or `MembershipPackageDiscountOrderLineItem`.
+  * `create_reservation_review` updates the customer's earlier review of the listing (HTTP 200, same id) instead
+    of adding a second one. Reviews carry `stay_kind` and `stay_month`; `reviewer_name` is "Ana H." or "Former
+    guest".
+  * `create_reservation_pet_evaluation` takes `never_expires`; vaccine names include `civ` and `leptospirosis`;
+    medication plans take and return `max_doses_per_day` and `min_hours_between_doses`, and care log entries say
+    `dose_limit_overridden_by_user_id`; training waitlist entries carry `offer_expires_at` and may be `expired`.
 * Conversations: `get_listing_conversations` lists a listing's conversations, most recently active first (filter
   by `customer_id` and `updated_since`), each with its `participants` (`customer_id`, `name`, `kind`:
   `team_member` or `customer`) and the `listing_email_address` it started at; `get_listing_conversation` adds every
@@ -253,6 +282,8 @@ comes first (`evaluation`: `required`, `visits_offered`) (0.23.0). `get_site_off
 (grooming, private lessons, tours and transport bookable online: `kind`, `name`, `duration_minutes`, `price`,
 `per_km_price`, `book_url`), `training_courses`, `memberships`, `shop_products`, `webcams`, and whether `gift_cards`,
 `store_credit` and the `shop` are sold online (`offered`, `url`); each URL is the UpWoof page that books or buys it.
+Each review from `get_site_reviews()` gives `reviewer_name`, `stay_kind` (`boarding` or `daycare`) and `stay_month`
+(`YYYY-MM`) (0.24.0).
 
 A booking request makes a reservation awaiting the listing's review. A refusal raises `ValidationError`, its
 `body['error']` one of `bookings_disabled`, `invalid`, `unavailable`, `breed_not_accepted`, `evaluation_required`,
