@@ -12,10 +12,18 @@ class ReservationsDSL:
 
     def create_reservation(self, *, params: Dict[str, Any]) -> resources.Reservation:
         """Book a confirmed stay, as a team member booking it would: the optional `accommodation_id`
-        (else the best fit for the pet), the day's first drop-off and last pick-up window, and its order.
-        A stay that can't be booked (an inactive pet, a full or closed unit, the daily dog or cat limit, a
-        restricted breed, a missing evaluation, another listing's accommodation) raises ValidationError
-        (HTTP 422, its error code and message say why) and nothing is created."""
+        (else the best fit for the pets), the drop-off and pick-up windows asked for (`drop_off_window_id`,
+        `pick_up_window_id`; else the check-in day's first drop-off and the check-out day's last pick-up window;
+        ignored for a daycare unit), and its order. `when_reservation_start` and `when_reservation_finish` are the
+        check-in and check-out calendar days (any time of day is ignored; arrival and departure times are chosen
+        by window id). Send exactly one of `pet_id` (one pet) or `pet_ids` (several pets on one stay), each the
+        customer's household's and known to the listing (else ResourceNotFoundError); otherwise ValueError. A
+        stay that can't be booked raises ValidationError (HTTP 422) and nothing is created: inactive pets (every
+        one named), or `body['error']` one of accommodation_not_found, no_accommodation, no_window,
+        window_not_offered, too_many_pets, no_capacity, over_species_cap, breed_not_accepted,
+        acknowledgement_required, evaluation_required or invalid_stay, with a message saying why."""
+        if sum(1 for key in ('pet_id', 'pet_ids') if key in params) != 1:
+            raise ValueError("Send exactly one of pet_id and pet_ids")
         return resources.Reservation.parse(self.request('post', 'reservations/', query=params))
 
     def update_reservation(self, *, resource_id: str, params: Dict[str, Any]) -> resources.Reservation:
@@ -23,7 +31,17 @@ class ReservationsDSL:
         same availability check as the listing manager, rebuilds the order and fires
         `reservation.duration_changed` (and its webhook). A refused change raises ValidationError
         (HTTP 422) with the API's reasons in `errors`. So does a reservation whose every pet is inactive
-        (deactivated); its dates are left unchanged."""
+        (deactivated); its dates are left unchanged.
+        `pet_ids` (every pet the stay should carry: its own and the customer household's pets its accommodation
+        takes) changes the stay's pets and rebuilds the order while the stay is awaiting review, confirmed or
+        checked in and not yet invoiced, before any date change in the same request. With `pet_ids`,
+        `override: True` goes past a missing evaluation or the daily dog or cat limit (owner/manager only) and
+        missing vaccinations on a checked-in stay (recorded on the stay), and `acknowledged: True` acknowledges the
+        breed policy of a breed being added that needs it. Pets that can't be changed raise ValidationError with
+        `body['error']` `pets_not_changed`, `body['errors']` (hard refusals) and `body['issues']` (each `key`,
+        `message` and `overridable`; key one of breed_not_accepted, breed_acknowledgement, evaluation, species_cap,
+        vaccinations, vaccinations_warning). A caller who may not change the stay's pets raises ClientError
+        (HTTP 403)."""
         if not resource_id:
             raise ValueError("ID cannot be blank")
         return resources.Reservation.parse(self.request('put', f"reservations/{resource_id}", query=params))
@@ -33,7 +51,17 @@ class ReservationsDSL:
         same availability check as the listing manager, rebuilds the order and fires
         `reservation.duration_changed` (and its webhook). A refused change raises ValidationError
         (HTTP 422) with the API's reasons in `errors`. So does a reservation whose every pet is inactive
-        (deactivated); its dates are left unchanged."""
+        (deactivated); its dates are left unchanged.
+        `pet_ids` (every pet the stay should carry: its own and the customer household's pets its accommodation
+        takes) changes the stay's pets and rebuilds the order while the stay is awaiting review, confirmed or
+        checked in and not yet invoiced, before any date change in the same request. With `pet_ids`,
+        `override: True` goes past a missing evaluation or the daily dog or cat limit (owner/manager only) and
+        missing vaccinations on a checked-in stay (recorded on the stay), and `acknowledged: True` acknowledges the
+        breed policy of a breed being added that needs it. Pets that can't be changed raise ValidationError with
+        `body['error']` `pets_not_changed`, `body['errors']` (hard refusals) and `body['issues']` (each `key`,
+        `message` and `overridable`; key one of breed_not_accepted, breed_acknowledgement, evaluation, species_cap,
+        vaccinations, vaccinations_warning). A caller who may not change the stay's pets raises ClientError
+        (HTTP 403)."""
         if not resource_id:
             raise ValueError("ID cannot be blank")
         return resources.Reservation.parse(self.request('patch', f"reservations/{resource_id}", query=params))

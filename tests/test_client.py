@@ -269,7 +269,8 @@ class TestAllDSL:
             getattr(client, f'get_{single}')(resource_id='1')
             # create
             responses.add(responses.POST, f'https://www.upwoof.com/api/v1/{plural}/', json={}, status=201)
-            getattr(client, f'create_{single}')(params={})
+            # create_reservation needs exactly one of pet_id and pet_ids.
+            getattr(client, f'create_{single}')(params={'pet_id': 1} if single == 'reservation' else {})
             # update
             if single not in no_update_patch:
                 responses.add(responses.PUT, f'https://www.upwoof.com/api/v1/{plural}/1', json={}, status=200)

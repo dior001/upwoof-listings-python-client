@@ -68,13 +68,16 @@ class PetCarePlansDSL:
     def create_pet_medication_plan(self, *, pet_id: str, params: Dict[str, Any]) -> resources.PetMedicationPlan:
         """`listing_id` and `medication_name` required; `dosage`, `frequency` (`once_daily`, `twice_daily`,
         `three_times_daily`, `as_needed`), `dose_times` (a list of "HH:MM"; empty for the frequency's usual times)
-        and `instructions` optional. Dose times it can't read raise ValidationError (HTTP 422)."""
+        and `instructions` optional, and for a medication given as needed `max_doses_per_day` (1 to 24) and
+        `min_hours_between_doses` (above 0, up to 72) (None: no limit; cleared unless `frequency` is `as_needed`).
+        Dose times it can't read, or a limit out of range, raise ValidationError (HTTP 422)."""
         return resources.PetMedicationPlan.parse(
             self.request('post', self._pet_plan_path(pet_id, 'medication_plans'), query=params))
 
     def patch_pet_medication_plan(self, *, pet_id: str, plan_id: str,
                                   params: Dict[str, Any]) -> resources.PetMedicationPlan:
-        """`listing_id` required; changes only the other fields sent."""
+        """`listing_id` required; changes only the other fields sent (including `max_doses_per_day` and
+        `min_hours_between_doses`)."""
         return resources.PetMedicationPlan.parse(
             self.request('patch', self._pet_plan_path(pet_id, 'medication_plans', plan_id), query=params))
 

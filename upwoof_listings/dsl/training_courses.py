@@ -45,7 +45,8 @@ class TrainingCoursesDSL:
     def get_training_course_waitlist_entries(self, *, training_course_id: str,
                                              params: Optional[Dict[str, Any]] = None
                                              ) -> List[resources.TrainingWaitlistEntry]:
-        """In line order; optional `status` (waiting, offered, enrolled, removed)."""
+        """In line order; optional `status` (waiting, offered, enrolled, removed, expired). An offered entry
+        holds its place until `offer_expires_at`; one not taken in time is expired."""
         if not training_course_id:
             raise ValueError("ID cannot be blank")
         path = f"training_courses/{training_course_id}/waitlist_entries"

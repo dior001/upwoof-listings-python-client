@@ -17,6 +17,7 @@ from .waiver_signatures import WaiverSignaturesDSL
 from .report_cards import ReportCardsDSL
 from .pet_evaluations import PetEvaluationsDSL
 from .store_credits import StoreCreditsDSL
+from .customer_balances import CustomerBalancesDSL
 from .pricing_rules import PricingRulesDSL
 from .membership_plans import MembershipPlansDSL
 from .custom_fields import CustomFieldsDSL
@@ -59,6 +60,7 @@ class DSL(
     ReportCardsDSL,
     PetEvaluationsDSL,
     StoreCreditsDSL,
+    CustomerBalancesDSL,
     PricingRulesDSL,
     MembershipPlansDSL,
     CustomFieldsDSL,

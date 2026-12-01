@@ -32,7 +32,9 @@ class StoreCreditsDSL:
         `listing_id`. Owner/manager with two-factor authentication on only (else ClientError, HTTP 403).
         Raises ValidationError (HTTP 422) for a zero or too-large amount, a blank or too-long reason, or
         taking back more than the balance. The customer is notified and a
-        `store_credit.balance_changed` webhook is sent."""
+        `store_credit.balance_changed` webhook is sent. Optional `complimentary` (default True: credit added with
+        no money received, goodwill, recorded as a discount when spent; False for credit the customer paid for;
+        ignored when taking credit back). Transactions carry `complimentary`."""
         if not customer_id:
             raise ValueError("ID cannot be blank")
         path = f"customers/{customer_id}/store_credit/adjustments"
