@@ -1,0 +1,52 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, br
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://staging.upwoof.com/api/v1/listings/
+  response:
+    body:
+      string: '[{"billing_address":{"apartment_or_suite":null,"city":"Wellington","country":{"created_at":"2021-01-15T07:54:59.224Z","entry":"NZ","id":171,"name":"New
+        Zealand","updated_at":"2024-08-05T23:59:34.305Z"},"created_at":"2026-07-26T02:29:19.903Z","id":54148,"latitude":"-41.287801","longitude":"174.761232","state_or_province":"Wellington","street_address":"14
+        Upland Road","updated_at":"2026-07-26T02:29:19.903Z"},"business_type":"company","created_at":"2026-07-26T02:29:19.643Z","currency":"NZD","custodial_status":"user_managed","description":"Tahi
+        is a family-run kennel and cattery on the hill above Kelburn, ten minutes
+        from the centre of Wellington. Dogs stay in heated indoor runs with their
+        own outdoor courtyard and play in small groups matched by size and temperament.
+        Cats have a quiet wing of their own, well away from the dogs, with sunny suites
+        and window perches. We send a report card with photos every day, and our team
+        are trained in pet first aid.","dialing_code":{"code":"64","country":{"created_at":"2021-01-15T07:54:59.224Z","entry":"NZ","id":171,"name":"New
+        Zealand","updated_at":"2024-08-05T23:59:34.305Z"},"created_at":"2021-01-20T20:04:55.550Z","id":156,"updated_at":"2021-01-20T20:04:55.550Z"},"email":"info@tahi.co.nz","facebook_review_url":null,"google_review_url":null,"id":49689,"listing_photo_urls":["https://staging.upwoof.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBOHJrQmc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--6a7907a9e3c1d6ddb7c704b4365efae90c74d940/beach-dog.jpg","https://staging.upwoof.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBOHZrQmc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--1ceb64189fd1de3dfbf9583c8c932f6ad4ac52f9/puppies.jpg","https://staging.upwoof.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBOHprQmc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--9e18763a295dd58bbad10ba946c870cf8ce55160/puppy.jpg","https://staging.upwoof.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBODNrQmc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--cddff2e10ceda9c07169598d65f633f0300e9f0d/cat.jpg"],"logo_url":"https://staging.upwoof.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBOG5rQmc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--84d381757c660bb33b9413b51b59eb3fa084c08c/tahi-logo.png","name":"Tahi
+        Kennel and Cattery","opening_hours":[{"created_at":"2026-07-26T02:29:20.073Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.316Z","id":1,"name":"Monday","sort_order":1,"updated_at":"2023-10-29T18:35:30.450Z"},"id":90529,"open":true,"updated_at":"2026-07-26T02:29:20.073Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.082Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.347Z","id":2,"name":"Tuesday","sort_order":2,"updated_at":"2023-10-29T18:35:30.455Z"},"id":90530,"open":true,"updated_at":"2026-07-26T02:29:20.082Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.092Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.374Z","id":3,"name":"Wednesday","sort_order":3,"updated_at":"2023-10-29T18:35:30.459Z"},"id":90531,"open":true,"updated_at":"2026-07-26T02:29:20.092Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.100Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.402Z","id":4,"name":"Thursday","sort_order":4,"updated_at":"2023-10-29T18:35:30.462Z"},"id":90532,"open":true,"updated_at":"2026-07-26T02:29:20.100Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.110Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.422Z","id":5,"name":"Friday","sort_order":5,"updated_at":"2023-10-29T18:35:30.465Z"},"id":90533,"open":true,"updated_at":"2026-07-26T02:29:20.110Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.123Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.450Z","id":6,"name":"Saturday","sort_order":6,"updated_at":"2023-10-29T18:35:30.468Z"},"id":90534,"open":true,"updated_at":"2026-07-26T02:29:20.123Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.138Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.470Z","id":7,"name":"Sunday","sort_order":7,"updated_at":"2023-10-29T18:35:30.471Z"},"id":90535,"open":true,"updated_at":"2026-07-26T02:29:20.138Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"}],"phone_number":"275371601","physical_address":{"apartment_or_suite":null,"city":"Wellington","country":{"created_at":"2021-01-15T07:54:59.224Z","entry":"NZ","id":171,"name":"New
+        Zealand","updated_at":"2024-08-05T23:59:34.305Z"},"created_at":"2026-07-26T02:29:19.903Z","id":54148,"latitude":"-41.287801","longitude":"174.761232","state_or_province":"Wellington","street_address":"14
+        Upland Road","updated_at":"2026-07-26T02:29:19.903Z"},"registration_number":null,"slug":"tahi-kennel-and-cattery","stay_billing_basis":"per_night","tax_id":null,"terms_and_conditions":"All
+        pets must be up to date with their vaccinations and on a current flea and
+        worming treatment. Please bring your pet''s own food in labelled bags. A deposit
+        holds your booking; see our cancellation policy for when it is refunded. We
+        will contact you and, if needed, take your pet to our partner vet; any vet
+        fees are yours to pay.","time_zone":"Auckland","updated_at":"2026-12-01T19:29:37.227Z","vat_id":null,"website":"https://www.tahi.co.nz","workflow_state":"activated","yelp_review_url":null},{"billing_address":{"apartment_or_suite":null,"city":"Auckland","country":{"created_at":"2021-01-15T07:54:59.224Z","entry":"NZ","id":171,"name":"New
+        Zealand","updated_at":"2024-08-05T23:59:34.305Z"},"created_at":"2026-07-26T02:29:19.948Z","id":54149,"latitude":"-36.864824","longitude":"174.786975","state_or_province":"Auckland","street_address":"11
+        Bassett Road","updated_at":"2026-07-26T02:29:19.948Z"},"business_type":"company","created_at":"2026-07-26T02:29:19.685Z","currency":"NZD","custodial_status":"user_managed","description":"Lorem
+        ipsum dolor sit amet","dialing_code":null,"email":"info@rua.co.nz","facebook_review_url":null,"google_review_url":null,"id":49690,"listing_photo_urls":[],"logo_url":null,"name":"Rua
+        Kennel and Cattery","opening_hours":[{"created_at":"2026-07-26T02:29:20.159Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.316Z","id":1,"name":"Monday","sort_order":1,"updated_at":"2023-10-29T18:35:30.450Z"},"id":90536,"open":true,"updated_at":"2026-07-26T02:29:20.159Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.178Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.347Z","id":2,"name":"Tuesday","sort_order":2,"updated_at":"2023-10-29T18:35:30.455Z"},"id":90537,"open":true,"updated_at":"2026-07-26T02:29:20.178Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.194Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.374Z","id":3,"name":"Wednesday","sort_order":3,"updated_at":"2023-10-29T18:35:30.459Z"},"id":90538,"open":true,"updated_at":"2026-07-26T02:29:20.194Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.209Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.402Z","id":4,"name":"Thursday","sort_order":4,"updated_at":"2023-10-29T18:35:30.462Z"},"id":90539,"open":true,"updated_at":"2026-07-26T02:29:20.209Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.226Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.422Z","id":5,"name":"Friday","sort_order":5,"updated_at":"2023-10-29T18:35:30.465Z"},"id":90540,"open":true,"updated_at":"2026-07-26T02:29:20.226Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.242Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.450Z","id":6,"name":"Saturday","sort_order":6,"updated_at":"2023-10-29T18:35:30.468Z"},"id":90541,"open":true,"updated_at":"2026-07-26T02:29:20.242Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"},{"created_at":"2026-07-26T02:29:20.261Z","day_of_the_week":{"created_at":"2021-03-22T00:12:27.470Z","id":7,"name":"Sunday","sort_order":7,"updated_at":"2023-10-29T18:35:30.471Z"},"id":90542,"open":true,"updated_at":"2026-07-26T02:29:20.261Z","when_close":"2023-10-25T18:00:00.000Z","when_open":"2023-10-25T08:30:00.000Z"}],"phone_number":"275371602","physical_address":{"apartment_or_suite":null,"city":"Auckland","country":{"created_at":"2021-01-15T07:54:59.224Z","entry":"NZ","id":171,"name":"New
+        Zealand","updated_at":"2024-08-05T23:59:34.305Z"},"created_at":"2026-07-26T02:29:19.948Z","id":54149,"latitude":"-36.864824","longitude":"174.786975","state_or_province":"Auckland","street_address":"11
+        Bassett Road","updated_at":"2026-07-26T02:29:19.948Z"},"registration_number":null,"slug":"rua-kennel-and-cattery","stay_billing_basis":"per_night","tax_id":null,"terms_and_conditions":"Lorem
+        ipsum dolor sit amet","time_zone":"Auckland","updated_at":"2026-07-26T02:29:19.964Z","vat_id":null,"website":"https://www.rua.co.nz","workflow_state":"activated","yelp_review_url":null}]'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Tue, 01 Dec 2026 23:38:02 GMT
+    status:
+      code: 200
+      message: OK
+version: 1

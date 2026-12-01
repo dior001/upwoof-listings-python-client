@@ -1,0 +1,42 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, br
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://staging.upwoof.com/api/v1/accommodation_types/
+  response:
+    body:
+      string: '[{"created_at":"2021-01-15T07:55:01.193Z","description":null,"id":1,"name":"CATTERY
+        - INDOOR SINGLE UNIT","updated_at":"2021-02-18T22:42:00.228Z"},{"created_at":"2021-01-15T07:55:01.211Z","description":null,"id":2,"name":"CATTERY
+        - INDOOR DOUBLE UNIT","updated_at":"2021-02-18T22:42:00.233Z"},{"created_at":"2021-01-15T07:55:01.227Z","description":null,"id":3,"name":"CATTERY
+        - INDOOR/OUTDOOR SINGLE UNIT","updated_at":"2021-02-18T22:42:00.238Z"},{"created_at":"2021-01-15T07:55:01.246Z","description":null,"id":4,"name":"CATTERY
+        - INDOOR/OUTDOOR DOUBLE UNIT","updated_at":"2021-02-18T22:42:00.242Z"},{"created_at":"2021-02-18T22:42:00.248Z","description":null,"id":5,"name":"KENNEL
+        - INDOOR SINGLE UNIT","updated_at":"2021-02-18T22:42:00.248Z"},{"created_at":"2021-02-18T22:42:00.257Z","description":null,"id":6,"name":"KENNEL
+        - INDOOR DOUBLE UNIT","updated_at":"2021-02-18T22:42:00.257Z"},{"created_at":"2021-02-18T22:42:00.262Z","description":null,"id":7,"name":"KENNEL
+        - INDOOR/OUTDOOR SINGLE UNIT","updated_at":"2021-02-18T22:42:00.262Z"},{"created_at":"2021-02-18T22:42:00.267Z","description":null,"id":8,"name":"KENNEL
+        - INDOOR/OUTDOOR DOUBLE UNIT","updated_at":"2021-02-18T22:42:00.267Z"},{"created_at":"2024-04-08T01:46:03.551Z","description":null,"id":9,"name":"CATTERY
+        - INDOOR TRIPLE UNIT","updated_at":"2024-04-08T01:46:03.551Z"},{"created_at":"2024-04-08T01:46:11.366Z","description":null,"id":10,"name":"CATTERY
+        - INDOOR/OUTDOOR TRIPLE UNIT","updated_at":"2024-04-08T01:46:11.366Z"},{"created_at":"2024-04-08T01:46:27.682Z","description":null,"id":11,"name":"KENNEL
+        - INDOOR TRIPLE UNIT","updated_at":"2024-04-08T01:46:27.682Z"},{"created_at":"2024-04-08T01:46:35.661Z","description":null,"id":12,"name":"KENNEL
+        - INDOOR/OUTDOOR TRIPLE UNIT","updated_at":"2024-04-08T01:46:35.661Z"},{"created_at":"2025-01-29T21:17:16.771Z","description":null,"id":13,"name":"CATTERY
+        - OTHER","updated_at":"2025-01-29T21:17:16.771Z"},{"created_at":"2025-01-29T21:17:16.867Z","description":null,"id":14,"name":"KENNEL
+        - OTHER","updated_at":"2025-01-29T21:17:16.867Z"}]'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Tue, 01 Dec 2026 23:38:08 GMT
+    status:
+      code: 200
+      message: OK
+version: 1

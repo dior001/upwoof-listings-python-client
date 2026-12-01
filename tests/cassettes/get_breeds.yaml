@@ -1,0 +1,43 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate, br
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.34.2
+    method: GET
+    uri: https://staging.upwoof.com/api/v1/breeds/
+  response:
+    body:
+      string: '[{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.123Z","description":null,"id":1,"name":"Affenpinscher","updated_at":"2024-04-18T00:21:33.123Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.150Z","description":null,"id":2,"name":"Afghan
+        Hound","updated_at":"2024-04-18T00:21:33.150Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.161Z","description":null,"id":3,"name":"Airedale
+        Terrier","updated_at":"2024-04-18T00:21:33.161Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.170Z","description":null,"id":4,"name":"Akita","updated_at":"2024-04-18T00:21:33.170Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.179Z","description":null,"id":5,"name":"Alaskan
+        Malamute","updated_at":"2024-04-18T00:21:33.179Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.187Z","description":null,"id":6,"name":"American
+        Hairless Terrier","updated_at":"2024-04-18T00:21:33.187Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.197Z","description":null,"id":7,"name":"American
+        Staffordshire Terrier","updated_at":"2024-04-18T00:21:33.197Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.209Z","description":null,"id":8,"name":"Anatolian
+        Shepherd Dog","updated_at":"2024-04-18T00:21:33.209Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.220Z","description":null,"id":9,"name":"Australian
+        Cattle Dog","updated_at":"2024-04-18T00:21:33.220Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.228Z","description":null,"id":10,"name":"Australian
+        Kelpie","updated_at":"2024-04-18T00:21:33.228Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.236Z","description":null,"id":11,"name":"Australian
+        Silky Terrier","updated_at":"2024-04-18T00:21:33.236Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.244Z","description":null,"id":12,"name":"Australian
+        Stumpy Tail Cattle Dog","updated_at":"2024-04-18T00:21:33.244Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.255Z","description":null,"id":13,"name":"Australian
+        Terrier","updated_at":"2024-04-18T00:21:33.255Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.266Z","description":null,"id":14,"name":"Azawakh","updated_at":"2024-04-18T00:21:33.266Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.276Z","description":null,"id":15,"name":"Basenji","updated_at":"2024-04-18T00:21:33.276Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.284Z","description":null,"id":16,"name":"Basset
+        Fauve de Bretagne","updated_at":"2024-04-18T00:21:33.284Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.293Z","description":null,"id":17,"name":"Basset
+        Hound","updated_at":"2024-04-18T00:21:33.293Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.301Z","description":null,"id":18,"name":"Beagle","updated_at":"2024-04-18T00:21:33.301Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.309Z","description":null,"id":19,"name":"Bearded
+        Collie","updated_at":"2024-04-18T00:21:33.309Z"},{"animal_type":{"created_at":"2021-01-15T07:55:00.697Z","id":2,"name":"dog","updated_at":"2021-01-15T07:55:00.697Z"},"created_at":"2024-04-18T00:21:33.316Z","description":null,"id":20,"name":"Bedlington
+        Terrier","updated_at":"2024-04-18T00:21:33.316Z"}]'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Tue, 01 Dec 2026 23:38:09 GMT
+    status:
+      code: 200
+      message: OK
+version: 1
