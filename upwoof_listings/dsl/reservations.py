@@ -6,6 +6,8 @@ class ReservationsDSL:
         return resources.Reservation.parse(self.request('get', 'reservations/', query=params))
 
     def get_reservation(self, *, resource_id: str) -> resources.Reservation:
+        """Get a reservation. Its `review_deadline` says when a request awaiting review is cancelled unless it is
+        answered."""
         if not resource_id:
             raise ValueError("ID cannot be blank")
         return resources.Reservation.parse(self.request('get', f"reservations/{resource_id}"))
