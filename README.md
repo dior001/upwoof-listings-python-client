@@ -221,6 +221,9 @@ Besides the CRUD methods for each core resource (`get_<resources>`, `get_<resour
   raises `ValidationError` (`custom_domain_refused`).
 * **Removed in 0.21.0:** the Heroku listing CMS app methods (`get_uw_listing_cms_apps` and the rest) and the
   `UwListingCmsApp` resource. The listing website replaces them.
+* **Changed in 0.25.0:** a reservation carries `review_deadline`: when a request still awaiting review is cancelled
+  without charge unless the listing answers it (72 hours at a listing nobody has claimed, otherwise the listing's own
+  setting, and never past the stay's start). It is null in every other state.
 * **Changed in 0.24.0:**
   * `create_reservation` takes `pet_ids` (several pets on one stay) in place of `pet_id` (send exactly one of
     them, else `ValueError`), and optional `drop_off_window_id`/`pick_up_window_id` (windows the listing offers
